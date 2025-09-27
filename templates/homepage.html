@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock title %}
+
+
+{% block body %}
+
+
+<div class="modify_box">
+    <h3 class="modify_header">Upload Image</h3>
+    <div>
+        <form action="/upload-image" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div style="margin-bottom: 16px;">
+                <select class="form-control select2" name="catagory" required>
+                    <option value="">Select image catagory</option> 
+                    {% for catagory in catagories %}
+                        <option value="{{catagory}}">{{catagory}}</option> 
+                    {% endfor %}
+                    
+                </select>
+            </div>
+
+            <input type="file" class="dropify" name="img" required>
+
+            <div class="btn-modify">
+                <button type="submit" class="btn btn-primary">Upload Image</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="show_homeimages">
+    <h2 class="show_home_title">My Recent Post</h2>
+    <div>
+
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+
+            {% for img in last_20_images %}
+            <div class="col" data-bs-toggle="modal" data-bs-target="#exampleModal{{img.id}}">
+                <div class="card h-100">
+                <img src="/media/{{img.image}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h6 class="card-title">{{img.image_catagory}}</h6>
+                    <p class="showing_date"><span><b>Uploaded Date :-</b></span> {{img.uploadded_time}}</p>
+                </div>
+                </div>
+            </div>
+
+
+            <!-- Modal -->
+            <div class="modal fade" id="exampleModal{{img.id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">{{img.image_catagory}}</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="col">
+                            <div class="card h-100">
+                            <img src="/media/{{img.image}}" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <p class="showing_date"><span><b>Uploaded Date :-</b></span> {{img.uploadded_time}}</p>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+{% endblock body %}
